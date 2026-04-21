@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Stock Data Visualizer{% endblock %}
+
+{% block content %}
+    
+<h1>Stock Data Visualizer</h1>
+    <form method="POST">
+        <select id="symbol" name="symbol">
+            <option value="">Select a Symbol</option>
+            {% for stock in symbols %}
+                <option value="{{stock.Symbol}}">{{ stock.Symbol }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="chart_type" name="chart_type">
+            <option value="">Select Chart Type</option>
+            <option value="line">Line Chart</option>
+            <option value="bar">Bar Chart</option>
+        </select>
+
+        <select id="time_series" name="time_series">
+            <option value="">Select Time Series</option>
+            <option value="TIME_SERIES_DAILY">Daily</option>
+            <option value="TIME_SERIES_INTRADAY">Intraday</option>
+            <option value="TIME_SERIES_WEEKLY">Weekly</option>
+            <option value="TIME_SERIES_MONTHLY">Monthly</option>
+        </select>
+
+        <label for="start_date">Start Date:</label>
+        <input type="date" id="start_date" name="start_date">
+
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date">
+
+        <input type="submit" value="View Chart">
+    </form>
+
+    <!-- Don't forget the "|safe"! -->
+     {% if chart %}
+        <div id="chart">
+            <embed type="image/svg+xml" src= {{ chart|safe }} />
+        </div>
+    {% endif %}
+{% endblock %}
